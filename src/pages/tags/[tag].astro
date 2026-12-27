@@ -26,6 +26,6 @@ const { tag, posts } = Astro.props;
   </header>
 
   <ul class="post-list">
-    {posts.map((post) => <PostRow post={post} />)}
+    {posts.map((post) => <PostRow post={post} heading="h2" />)}
   </ul>
 </Base>

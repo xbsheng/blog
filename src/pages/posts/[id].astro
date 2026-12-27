@@ -40,12 +40,10 @@ const hasMermaid = /^```mermaid(?:\s|$)/m.test(post.body ?? '');
         <FormattedDate date={post.data.pubDate} />
         {updatedDate && (
           <span>
-            <span class="dot" aria-hidden="true">·</span> 更新于
-            <FormattedDate date={updatedDate} />
+            <span aria-hidden="true">·</span>更新于 <FormattedDate date={updatedDate} />
           </span>
         )}
-        <span class="dot" aria-hidden="true">·</span>
-        <span>{minutes} 分钟阅读</span>
+        <span><span aria-hidden="true">·</span>{minutes} 分钟阅读</span>
       </div>
       {
         tags.length > 0 && (
@@ -98,12 +96,15 @@ const hasMermaid = /^```mermaid(?:\s|$)/m.test(post.body ?? '');
 </Base>
 
 <script>
+  // 表格内有链接时，浏览器可能跳过滚动容器，直接聚焦最右侧的来源链接。
+  document.querySelectorAll('article table').forEach((table) => table.setAttribute('tabindex', '0'));
+
   // 为标题注入锚点链接，便于分享与定位
   document.querySelectorAll<HTMLElement>('.prose h2[id], .prose h3[id]').forEach((h) => {
     const a = document.createElement('a');
     a.className = 'anchor';
     a.href = `#${h.id}`;
-    a.setAttribute('aria-label', '标题链接');
+    a.setAttribute('aria-label', `链接到「${h.textContent}」`);
     a.textContent = '#';
     h.appendChild(a);
   });

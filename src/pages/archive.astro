@@ -8,6 +8,9 @@ const groups = [...Map.groupBy(posts, (post) => post.data.pubDate.getFullYear())
 ---
 
 <Base title="归档">
+  <header class="page-header">
+    <h1>归档</h1>
+  </header>
   <div class="archive-timeline">
     {
       groups.map(([year, list]) => (

@@ -6,12 +6,13 @@ import { postPath, readingTime } from '../utils';
 
 interface Props {
   post: Post;
+  heading?: 'h2' | 'h3';
   /** 是否显示摘要 */
   withDesc?: boolean;
   /** 紧凑模式（归档页）：只保留日期与标题 */
   compact?: boolean;
 }
-const { post, withDesc = true, compact = false } = Astro.props;
+const { post, heading: Heading = 'h3', withDesc = true, compact = false } = Astro.props;
 const { title, description, tags } = post.data;
 const { minutes } = readingTime(post.body ?? '');
 ---
@@ -23,7 +24,7 @@ const { minutes } = readingTime(post.body ?? '');
       <span aria-hidden="true">·</span>
       <span>{minutes} 分钟</span>
     </div>
-    <h3><a class="row-link" href={postPath(post.id)}>{title}</a></h3>
+    <Heading><a class="row-link" href={postPath(post.id)}>{title}</a></Heading>
     {withDesc && description && <p class="desc">{description}</p>}
     {!compact && tags.length > 0 && (
       <div class="tagline">
