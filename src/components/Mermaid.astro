@@ -103,8 +103,31 @@
     }
   }
 
-  renderAll(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
-  document.addEventListener('themechange', (e) => {
-    renderAll((e as CustomEvent<string>).detail === 'dark' ? 'dark' : 'light');
-  });
+  // 长文中图表可能在数十屏之后。接近首张图时再加载，并读取此时的主题。
+  function start() {
+    const renderCurrent = () =>
+      renderAll(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light').catch((err) => {
+        document.documentElement.classList.remove('js-graph');
+        console.error('[mermaid] 加载失败', err);
+      });
+    let rendering = renderCurrent();
+    document.addEventListener('themechange', () => {
+      // 等待正在进行的渲染，避免旧主题的异步结果覆盖新主题。
+      rendering = rendering.then(renderCurrent);
+    });
+  }
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        observer.disconnect();
+        start();
+      },
+      { rootMargin: '1200px 0px' },
+    );
+    document.querySelectorAll('.mermaid').forEach((node) => observer.observe(node));
+  } else {
+    start();
+  }
 </script>

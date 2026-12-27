@@ -1,7 +1,8 @@
 ---
 import '../styles/global.css';
 import '@fontsource-variable/jetbrains-mono';
-import 'katex/dist/katex.min.css';
+import katexStyles from 'katex/dist/katex.min.css?url';
+import monoFont from '@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import SearchPalette from '../components/SearchPalette.astro';
@@ -18,6 +19,8 @@ interface Props {
 
 const { title, description = SITE.description, wide = false } = Astro.props;
 const pageTitle = title ? `${title} · ${SITE.title}` : SITE.title;
+// 在构建时按实际渲染内容加载资源，也覆盖非 Markdown 页面中的代码块。
+const content = await Astro.slots.render('default');
 const canonical = new URL(Astro.url.pathname, Astro.site ?? SITE.url);
 ---
 
@@ -26,6 +29,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? SITE.url);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {content.includes('class="hero-code"') && (
+      <link rel="preload" as="font" type="font/woff2" crossorigin href={monoFont} />
+    )}
+    {content.includes('class="katex"') && <link rel="stylesheet" href={katexStyles} />}
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -76,16 +83,14 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? SITE.url);
     <a class="skip-link" href="#main">跳到主要内容</a>
     <Header />
     <main id="main" tabindex="-1" class:list={[{ wide }]}>
-      <slot />
+      <Fragment set:html={content} />
     </main>
     <Footer />
     <SearchPalette />
-    <ImageZoom />
+    {content.includes('<img ') && <ImageZoom />}
     <Analytics />
     <SpeedInsights />
     <script>
-      import { fileIconSvg } from '../lib/file-icons';
-
       // Expressive Code 复制按钮补充可访问名称（EC 默认只有 title 属性；
       // 按钮位于 figure.expressive-code > … > .copy 内）
       document
@@ -115,15 +120,17 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? SITE.url);
         });
 
       // 带文件名的代码块：在标题前插入 vscode-icons 风格的文件类型图标
-      document
-        .querySelectorAll<HTMLElement>('.expressive-code figcaption .title')
-        .forEach((span) => {
-          if (span.dataset.iconDone) return;
+      const titles = Array.from(
+        document.querySelectorAll<HTMLElement>('.expressive-code figcaption .title'),
+      ).filter((span) => !span.dataset.iconDone && span.textContent?.includes('.'));
+      if (titles.length) {
+        const { fileIconSvg } = await import('../lib/file-icons');
+        titles.forEach((span) => {
           const name = span.textContent?.trim() ?? '';
-          if (!name || !name.includes('.')) return;
           span.dataset.iconDone = '1';
           span.insertAdjacentHTML('afterbegin', fileIconSvg(name));
         });
+      }
     </script>
   </body>
 </html>
