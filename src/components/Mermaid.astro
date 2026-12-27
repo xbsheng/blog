@@ -70,6 +70,8 @@
       mermaid = (await import('mermaid')).default as unknown as MM;
       mermaid.initialize({
         startOnLoad: false,
+        // 失败时在原位置展示源码，避免 Mermaid 在页面末尾追加错误图。
+        suppressErrorRendering: true,
         securityLevel: 'strict',
         theme: 'base',
         themeVariables: {
@@ -97,6 +99,7 @@
         el.dataset.rendered = 'true';
       } catch (err) {
         console.error('[mermaid] 渲染失败', err);
+        el.textContent = src;
         el.dataset.rendered = 'failed';
       }
       el.dataset.renderedTheme = theme;
@@ -107,7 +110,10 @@
   function start() {
     const renderCurrent = () =>
       renderAll(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light').catch((err) => {
-        document.documentElement.classList.remove('js-graph');
+        // 分包或初始化失败时也保留源码换行，已渲染成功的图表继续显示。
+        document.querySelectorAll<HTMLElement>('.mermaid:not([data-rendered])').forEach((el) => {
+          el.dataset.rendered = 'failed';
+        });
         console.error('[mermaid] 加载失败', err);
       });
     let rendering = renderCurrent();
