@@ -15,9 +15,11 @@ interface Props {
   title?: string;
   description?: string;
   wide?: boolean;
+  noindex?: boolean;
+  published?: Date;
 }
 
-const { title, description = SITE.description, wide = false } = Astro.props;
+const { title, description = SITE.description, wide = false, noindex, published } = Astro.props;
 const pageTitle = title ? `${title} · ${SITE.title}` : SITE.title;
 // 在构建时按实际渲染内容加载资源，也覆盖非 Markdown 页面中的代码块。
 const content = await Astro.slots.render('default');
@@ -35,14 +37,15 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? SITE.url);
     {content.includes('class="katex"') && <link rel="stylesheet" href={katexStyles} />}
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate" type="application/rss+xml" title={SITE.title} href="/rss.xml" />
     <meta name="generator" content={Astro.generator} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={published ? 'article' : 'website'} />
+    {published && <meta property="article:published_time" content={published.toISOString()} />}
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
+    {!noindex && <meta property="og:url" content={canonical} />}
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafafa" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000" />
     <script is:inline>

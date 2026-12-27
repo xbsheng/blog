@@ -4,7 +4,7 @@ import PostRow from '../components/PostRow.astro';
 import { getPosts } from '../lib/posts';
 
 const posts = await getPosts();
-const groups = [...Map.groupBy(posts, (post) => post.data.pubDate.getFullYear())];
+const groups = [...Map.groupBy(posts, (post) => post.data.pubDate.getUTCFullYear())];
 ---
 
 <Base title="归档">
