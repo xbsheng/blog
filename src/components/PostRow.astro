@@ -1,8 +1,8 @@
 ---
 import FormattedDate from './FormattedDate.astro';
 import TagPill from './TagPill.astro';
-import type { Post } from '../utils';
-import { readingTime } from '../utils';
+import type { Post } from '../lib/posts';
+import { postPath, readingTime } from '../utils';
 
 interface Props {
   post: Post;
@@ -23,7 +23,7 @@ const { minutes } = readingTime(post.body ?? '');
       <span aria-hidden="true">·</span>
       <span>{minutes} 分钟</span>
     </div>
-    <h3><a class="row-link" href={`/posts/${post.id}/`}>{title}</a></h3>
+    <h3><a class="row-link" href={postPath(post.id)}>{title}</a></h3>
     {withDesc && description && <p class="desc">{description}</p>}
     {!compact && tags.length > 0 && (
       <div class="tagline">

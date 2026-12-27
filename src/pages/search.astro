@@ -1,11 +1,10 @@
 ---
-import { getCollection } from 'astro:content';
 import Search from 'astro-pagefind/components/Search.astro';
 import Base from '../layouts/Base.astro';
 import PostRow from '../components/PostRow.astro';
-import { published, sortByDate } from '../utils';
+import { getPosts } from '../lib/posts';
 
-const recent = sortByDate(published(await getCollection('posts'))).slice(0, 3);
+const recent = (await getPosts()).slice(0, 3);
 ---
 
 <Base title="搜索">

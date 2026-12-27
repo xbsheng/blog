@@ -1,35 +1,33 @@
 ---
-import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import FormattedDate from '../../components/FormattedDate.astro';
 import TagPill from '../../components/TagPill.astro';
 import TOC from '../../components/TOC.astro';
 import Mermaid from '../../components/Mermaid.astro';
 import Giscus from '../../components/Giscus.astro';
-import { published, sortByDate, readingTime } from '../../utils';
+import { getPosts, type Post } from '../../lib/posts';
+import { postPath, readingTime } from '../../utils';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('posts');
-  return published(posts).map((post) => ({
+  const posts = await getPosts();
+  return posts.map((post, index) => ({
     params: { id: post.id },
-    props: { post },
+    props: { post, newer: posts[index - 1], older: posts[index + 1] },
   }));
 }
 
 interface Props {
-  post: CollectionEntry<'posts'>;
+  post: Post;
+  newer?: Post;
+  older?: Post;
 }
 
-const { post } = Astro.props;
+const { post, newer, older } = Astro.props;
 const { Content, headings } = await render(post);
 const { title, description, tags, updatedDate } = post.data;
 const { minutes } = readingTime(post.body ?? '');
 const hasMermaid = /^```mermaid(?:\s|$)/m.test(post.body ?? '');
-
-const allPosts = sortByDate(published(await getCollection('posts')));
-const idx = allPosts.findIndex((p) => p.id === post.id);
-const newer = idx > 0 ? allPosts[idx - 1] : undefined;
-const older = idx >= 0 && idx < allPosts.length - 1 ? allPosts[idx + 1] : undefined;
 ---
 
 <Base title={title} description={description ?? title}>
@@ -70,7 +68,7 @@ const older = idx >= 0 && idx < allPosts.length - 1 ? allPosts[idx + 1] : undefi
     <nav class="post-nav" aria-label="上下篇文章">
       {
         older ? (
-          <a href={`/posts/${older.id}/`} class="prev">
+          <a href={postPath(older.id)} class="prev">
             <div class="label">← 更早一篇</div>
             <div class="title">{older.data.title}</div>
           </a>
@@ -80,7 +78,7 @@ const older = idx >= 0 && idx < allPosts.length - 1 ? allPosts[idx + 1] : undefi
       }
       {
         newer && (
-          <a href={`/posts/${newer.id}/`} class="next">
+          <a href={postPath(newer.id)} class="next">
             <div class="label">更新一篇 →</div>
             <div class="title">{newer.data.title}</div>
           </a>
