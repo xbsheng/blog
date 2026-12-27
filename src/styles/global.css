@@ -1444,7 +1444,6 @@ html.js-graph .mermaid:not([data-rendered])::after {
 .palette-inputrow input {
   min-width: 0;
   flex: 1;
-  min-width: 0;
   border: none;
   background: none;
   color: var(--text-1);
