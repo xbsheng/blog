@@ -5,7 +5,7 @@ const g = SITE.giscus;
 const configured = Boolean(g.repo && g.repoId && g.category && g.categoryId);
 ---
 
-<div class="comments">
+<div class="comments" data-pagefind-ignore>
   <h2 class="comments-title">评论</h2>
   {
     configured ? (

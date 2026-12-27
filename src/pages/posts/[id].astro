@@ -63,7 +63,7 @@ const hasMermaid = /^```mermaid(?:\s|$)/m.test(post.body ?? '');
       <TOC headings={headings} />
     </div>
 
-    <nav class="post-nav" aria-label="上下篇文章">
+    <nav data-pagefind-ignore class="post-nav" aria-label="上下篇文章">
       {
         older ? (
           <a href={postPath(older.id)} class="prev">

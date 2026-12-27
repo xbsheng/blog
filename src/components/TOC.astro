@@ -34,7 +34,7 @@ function tocText(text: string): string {
         <div class="reading-progress-fill" data-toc-progress></div>
       </div>
 
-      <aside class="post-toc" aria-label="文章目录">
+      <aside data-pagefind-ignore class="post-toc" aria-label="文章目录">
         <p class="toc-title">目录 <span class="toc-percent" data-toc-percent aria-hidden="true"></span></p>
         <nav data-toc-nav>
           {toc.map((h) => (
@@ -53,7 +53,7 @@ function tocText(text: string): string {
         </svg>
       </button>
 
-      <div class="toc-mobile" data-toc-mobile>
+      <div data-pagefind-ignore class="toc-mobile" data-toc-mobile>
         <div class="toc-sheet-backdrop" data-toc-close></div>
         <div class="toc-sheet" role="dialog" aria-modal="true" aria-label="文章目录">
           <p class="toc-title">目录</p>
@@ -118,6 +118,10 @@ function tocText(text: string): string {
         openBtn.focus({ preventScroll: true });
       }
     };
+    // 在搜索面板保存焦点和锁定滚动之前，先归还目录的焦点和滚动状态。
+    document.addEventListener('open-palette', () => {
+      if (open) setOpen(false);
+    }, { capture: true });
     openBtn.addEventListener('click', () => setOpen(true));
     sheetWrap.querySelector('[data-toc-close]')?.addEventListener('click', () => setOpen(false));
     sheetWrap.querySelectorAll('nav a').forEach((a) =>

@@ -99,7 +99,7 @@ pip install torch
 
 > **用于深度学习的 AMD GPU。**在撰写本文时，PyTorch 也已通过 ROCm 为 AMD GPU 增加了实验性支持。更多说明请参阅 [https://pytorch.org](https://pytorch.org)。
 
-不过，若要显式安装与特定 CUDA 兼容的 PyTorch 版本，通常最好明确指定你希望 PyTorch 兼容的 CUDA 版本。PyTorch 官方网站（https://pytorch.org）为不同操作系统提供了安装带 CUDA 支持的 PyTorch 的命令，如图 4 所示。
+不过，若要显式安装与特定 CUDA 兼容的 PyTorch 版本，通常最好明确指定你希望 PyTorch 兼容的 CUDA 版本。PyTorch 官方网站（<https://pytorch.org>）为不同操作系统提供了安装带 CUDA 支持的 PyTorch 的命令，如图 4 所示。
 
 ![PyTorch 安装推荐页面](./pytorch-in-one-hour/figure_04.webp)
 
@@ -165,7 +165,7 @@ torch.__version__
 
 PyTorch 张量与 NumPy 数组类似，但拥有若干对深度学习很重要的额外特性。例如，PyTorch 增加了自动微分引擎，简化了*梯度计算*，我们将在后面的第 4 节讨论。PyTorch 张量还支持 GPU 计算，以加速深度神经网络的训练，我们将在后面的第 9.1 节讨论。
 
-> **PyTorch 拥有类似 NumPy 的 API。**在接下来的小节中你会看到，PyTorch 在其张量运算中采用了大部分 NumPy 数组 API 和语法。如果你不熟悉 NumPy，可以通过我的文章《Scientific Computing in Python: Introduction to NumPy and Matplotlib》快速了解最相关的概念，见 https://sebastianraschka.com/blog/2020/numpy-intro.html。
+> **PyTorch 拥有类似 NumPy 的 API。**在接下来的小节中你会看到，PyTorch 在其张量运算中采用了大部分 NumPy 数组 API 和语法。如果你不熟悉 NumPy，可以通过我的文章《Scientific Computing in Python: Introduction to NumPy and Matplotlib》快速了解最相关的概念，见 <https://sebastianraschka.com/blog/2020/numpy-intro.html>。
 
 接下来的小节将介绍 PyTorch 张量库的基本操作，展示如何创建简单的张量，并讲解一些基本运算。
 

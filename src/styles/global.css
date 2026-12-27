@@ -1372,9 +1372,6 @@ html.js-graph .mermaid:not([data-rendered])::after {
 .search-page .search-recent {
   margin-top: 2.75rem;
 }
-.search-page .search-recent.hidden-when-searching {
-  display: none;
-}
 .page-header a {
   color: var(--text-1);
   text-decoration: underline;
@@ -1382,23 +1379,6 @@ html.js-graph .mermaid:not([data-rendered])::after {
 }
 .page-header + .prose {
   padding-top: 1.25rem;
-}
-/* Pagefind component-ui：--pf-* 变量映射到站点令牌。
-   组件样式运行时注入，故用 html:root（0,1,1）压过组件默认值（0,1,0），
-   变量随站点主题自动换肤，无需 data-pf-theme 属性。 */
-html:root {
-  --pf-font: var(--font-sans);
-  --pf-background: var(--surface);
-  --pf-border: var(--border);
-  --pf-border-focus: var(--text-1);
-  --pf-text: var(--text-1);
-  --pf-text-secondary: var(--text-2);
-  --pf-text-muted: var(--text-3);
-  --pf-hover: var(--surface-2);
-  --pf-mark: var(--mark-bg);
-  --pf-outline-focus: var(--text-1);
-  --pf-skeleton: var(--surface-2);
-  --pf-skeleton-shine: var(--border);
 }
 .search-chip {
   display: inline-flex;
@@ -1425,7 +1405,6 @@ html:root {
   gap: 0.5rem;
   margin-top: 0.75rem;
 }
-/* 输入框与命中高亮的样式由组件 shadow DOM 内的 --pf-* 变量控制（见上方映射） */
 
 /* ---------- 命令面板（⌘K，任意页面唤出） ---------- */
 .palette-root {
@@ -1465,6 +1444,7 @@ html:root {
 .palette-inputrow input {
   min-width: 0;
   flex: 1;
+  min-width: 0;
   border: none;
   background: none;
   color: var(--text-1);
