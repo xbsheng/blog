@@ -3,6 +3,7 @@ import { SITE } from '../config';
 
 const g = SITE.giscus;
 const configured = Boolean(g.repo && g.repoId && g.category && g.categoryId);
+if (!configured && import.meta.env.PROD) return null;
 ---
 
 <div class="comments" data-pagefind-ignore>

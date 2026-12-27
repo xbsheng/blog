@@ -17,7 +17,7 @@ export const SITE = {
   /**
    * giscus 评论配置（占位）：
    * 到 https://giscus.app 生成后，把 repo / repoId / category / categoryId 四个值填进来，
-   * 填好前文章页会显示配置引导而不是评论框。
+   * 填好前仅在开发环境显示配置引导。
    */
   giscus: {
     repo: '',
