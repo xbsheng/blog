@@ -4,10 +4,10 @@ import { readFileSync, writeFileSync } from 'node:fs';
 const postPath = 'src/content/posts';
 const stagedFiles = execFileSync(
   'git',
-  ['diff', '--cached', '--name-only', '--diff-filter=ACMR', '--', postPath],
+  ['diff', '--cached', '--name-only', '-z', '--diff-filter=ACMR', '--', postPath],
   { encoding: 'utf8' },
 )
-  .split('\n')
+  .split('\0')
   .filter((file) => /\.mdx?$/.test(file));
 
 if (stagedFiles.length === 0) process.exit(0);

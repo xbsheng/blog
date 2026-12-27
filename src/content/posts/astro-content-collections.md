@@ -126,7 +126,9 @@ export function rehypeMermaid() {
 
 > [!TIP]
 > 客户端渲染时监听主题切换事件，用 `mermaid.render()` 对每个图表重新出图。
-> mermaid 的 `initialize` 换主题不生效是已知行为，重建渲染器才是可靠做法。## 公式：remark-math + KaTeX
+> mermaid 的 `initialize` 换主题不生效是已知行为，重建渲染器才是可靠做法。
+
+## 公式：remark-math + KaTeX
 
 写 AI 内容离不开公式。接入只需要两行管线配置：
 

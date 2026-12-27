@@ -15,7 +15,6 @@ for (const outputDir of outputDirs) {
   if (!existsSync(astroDir)) continue;
 
   const cssFiles = readdirSync(astroDir).filter((f) => /^ec\.[a-z0-9]+\.css$/.test(f));
-  if (cssFiles.length === 0) continue;
 
   const walk = (dir) => {
     for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -24,11 +23,18 @@ for (const outputDir of outputDirs) {
         walk(p);
       } else if (entry.name.endsWith('.html')) {
         const src = readFileSync(p, 'utf8');
-        const next = src.replace(/ec\.[a-z0-9]+\.css/g, (name) => {
-          if (existsSync(join(astroDir, name))) return name;
-          fixed++;
-          return cssFiles[0];
-        });
+        // 只修复样式链接，保留正文和代码示例中的文件名。
+        const next = src.replace(
+          /(<link\b(?=[^>]*\srel=["']stylesheet["'])[^>]*\shref=["']\/_astro\/)(ec\.[a-z0-9]+\.css)(?=["'])/g,
+          (link, prefix, name) => {
+            if (cssFiles.includes(name)) return link;
+            if (cssFiles.length !== 1) {
+              throw new Error(`${p} 缺少 ${name}，找到 ${cssFiles.length} 个 EC 样式候选`);
+            }
+            fixed++;
+            return prefix + cssFiles[0];
+          },
+        );
         if (next !== src) writeFileSync(p, next);
       }
     }

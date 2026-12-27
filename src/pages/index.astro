@@ -1,12 +1,11 @@
 ---
-import { getCollection } from 'astro:content';
 import { Code } from 'astro-expressive-code/components';
 import Base from '../layouts/Base.astro';
 import PostRow from '../components/PostRow.astro';
 import { SITE } from '../config';
-import { published, sortByDate } from '../utils';
+import { getPosts } from '../lib/posts';
 
-const posts = sortByDate(published(await getCollection('posts')));
+const posts = await getPosts();
 const recent = posts.slice(0, 5);
 
 const heroSnippet = `const blog = {

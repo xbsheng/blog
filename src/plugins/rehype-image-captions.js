@@ -53,6 +53,10 @@ function captionOfParagraph(node) {
 export function rehypeImageCaptions() {
   return (tree) => {
     const walk = (node) => {
+      // lazy 图片优先使用实际布局宽度（含 70% / 80% 图注），旧浏览器按正文列宽回退。
+      if (node.tagName === 'img' && node.properties?.src?.startsWith('.')) {
+        node.properties.sizes ??= 'auto, min(100vw - 2.5rem, 39.5rem)';
+      }
       if (!node?.children) return;
 
       for (let i = 0; i < node.children.length - 1; i++) {
