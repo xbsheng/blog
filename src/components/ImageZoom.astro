@@ -135,14 +135,17 @@
     }
 
     function zoomAt(factor: number, cx: number, cy: number) {
-      const oldEffective = scale * fitScale;
       const next = clamp(scale * factor, 1, MAX_SCALE);
       if (next === scale) return;
-      const center = stageCenter();
-      const newEffective = next * fitScale;
-      const k = newEffective / oldEffective;
-      tx = k * tx + (1 - k) * (cx - center.x);
-      ty = k * ty + (1 - k) * (cy - center.y);
+      if (next === 1) {
+        tx = 0;
+        ty = 0;
+      } else {
+        const center = stageCenter();
+        const ratio = next / scale;
+        tx = ratio * tx + (1 - ratio) * (cx - center.x);
+        ty = ratio * ty + (1 - ratio) * (cy - center.y);
+      }
       scale = next;
       apply();
     }

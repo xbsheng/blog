@@ -10,6 +10,7 @@ import { unified } from '@astrojs/markdown-remark';
 import { rehypeCallouts } from './src/plugins/remark-callouts.js';
 import { rehypeImageCaptions } from './src/plugins/rehype-image-captions.js';
 import { rehypeMermaid } from './src/plugins/rehype-mermaid.js';
+import { rehypeTableScroll } from './src/plugins/rehype-table-scroll.js';
 
 // https://astro.build/config
 export default defineConfig({
@@ -33,6 +34,7 @@ export default defineConfig({
         rehypeImageCaptions,
         [rehypeKatex, { throwOnError: false }],
         rehypeMermaid,
+        rehypeTableScroll,
       ],
     }),
     shikiConfig: {

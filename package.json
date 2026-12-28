@@ -9,6 +9,7 @@
     "preview": "astro preview",
     "astro": "astro",
     "check": "astro check",
+    "test": "node --test",
     "lint": "oxlint .",
     "format": "oxfmt --write",
     "format:check": "oxfmt --check",

@@ -96,9 +96,6 @@ const hasMermaid = /^```mermaid(?:\s|$)/m.test(post.body ?? '');
 </Base>
 
 <script>
-  // 表格内有链接时，浏览器可能跳过滚动容器，直接聚焦最右侧的来源链接。
-  document.querySelectorAll('article table').forEach((table) => table.setAttribute('tabindex', '0'));
-
   // 为标题注入锚点链接，便于分享与定位
   document.querySelectorAll<HTMLElement>('.prose h2[id], .prose h3[id]').forEach((h) => {
     const a = document.createElement('a');
